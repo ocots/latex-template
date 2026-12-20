@@ -19,6 +19,10 @@
 \def\ocots@intervalopenleft{(}
 \def\ocots@intervalopenright{)}
 
+% Ponctuation : deux-points des titres composes par le template.
+% En anglais, collee au mot qui precede.
+\def\ocots@colon{:}
+
 % --------------------------------------------------------------------------
 % Environnements
 \ocotssetstring{theorem}{Theorem}

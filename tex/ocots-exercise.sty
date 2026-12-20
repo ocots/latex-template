@@ -208,7 +208,7 @@
 \newcommand{\ocots@endpart}[1]{%
   \ifnum\value{ocots@partpoints}>0
     \par\medskip
-    \noindent\textit{\ocotsstring{part}~#1~:~\ocotsstring{graded-out-of}~%
+    \noindent\textit{\ocotsstring{part}~#1\ocots@colon~\ocotsstring{graded-out-of}~%
       \arabic{ocots@partpoints}~\ocotsstring{points}}%
   \fi}
 \AtEndDocument{%
@@ -217,7 +217,7 @@
   \fi
   \ifnum\value{ocots@totalpoints}>0
     \par\medskip
-    \noindent\textit{\ocotsstring{total}~:~\ocotsstring{graded-out-of}~%
+    \noindent\textit{\ocotsstring{total}\ocots@colon~\ocotsstring{graded-out-of}~%
       \arabic{ocots@totalpoints}~\ocotsstring{points}}%
   \fi}
 \newcounter{ocots@exinner}[section]
@@ -283,13 +283,13 @@
   % ----- solutions=none : la partie basse est ignoree, rien n'est ecrit.
   \expandafter\NewTColorBox\expandafter[\ocots@ex@counter]{exercise}{ O{} }{%
     ocots@ex@common,
-    title={\ocots@ex@mark\ocotsstring{exercise}~\thetcbcounter\ocots@ex@notetext\ocots@ex@pointstext~:},
+    title={\ocots@ex@mark\ocotsstring{exercise}~\thetcbcounter\ocots@ex@notetext\ocots@ex@pointstext\ocots@colon},
     lowerbox=ignored, #1}
 \else\ifx\ocots@solutions\ocots@sol@inline
   % ----- solutions=inline : la partie basse suit l'enonce.
   \expandafter\NewTColorBox\expandafter[\ocots@ex@counter]{exercise}{ O{} }{%
     ocots@ex@common,
-    title={\ocots@ex@mark\ocotsstring{exercise}~\thetcbcounter\ocots@ex@notetext\ocots@ex@pointstext~:},
+    title={\ocots@ex@mark\ocotsstring{exercise}~\thetcbcounter\ocots@ex@notetext\ocots@ex@pointstext\ocots@colon},
     #1}
 \else
   % ----- solutions=end : la partie basse est enregistree et rejouee plus loin.
@@ -297,7 +297,7 @@
     ocots@ex@common,
     title={\ocots@ex@mark\ocotsstring{exercise}~\thetcbcounter\ocots@ex@notetext\ocots@ex@pointstext~%
            (\ocotsstring{solution-at}~\ocotsstring{page-abbr}~%
-            \pageref{ocots@sol@\thetcbcounter})~:},
+            \pageref{ocots@sol@\thetcbcounter})\ocots@colon},
     label={ocots@ex@\thetcbcounter},
     lowerbox=ignored,
     code={\ocots@sol@chapterhead},
@@ -311,7 +311,7 @@
     \ocotsboxstyle{solution}, breakable,
     title={\ocotsstring{solution-of}~\ref{ocots@ex@#1}%
            \if\relax\detokenize{#3}\relax\else~(#3)\fi~%
-           \ocotsstring{page-abbr}~\pageref{ocots@ex@#1}~:},
+           \ocotsstring{page-abbr}~\pageref{ocots@ex@#1}\ocots@colon},
     phantomlabel={ocots@sol@#1},
     attach title to upper=~}{%
     % Les questions du corrige repartent de 1 : sans cette remise a zero, le
@@ -343,7 +343,7 @@
 \NewTColorBox{exercise*}{ O{} }{%
   ocots@ex@base,
   before title={\setcounter{question}{0}},
-  title={\ocots@ex@mark\ocotsstring{exercise}\ocots@ex@notetext\ocots@ex@pointstext~:},
+  title={\ocots@ex@mark\ocotsstring{exercise}\ocots@ex@notetext\ocots@ex@pointstext\ocots@colon},
   ocots@ex@starlower, #1}
 
 % Debut du corrige. En mode `none' ce qui suit est ignore par tcolorbox.
@@ -399,7 +399,7 @@
 %   \begin{exercise}[nosolution]
 \tcbset{nosolution/.style={%
   no recording, lowerbox=ignored,
-  title={\ocots@ex@mark\ocotsstring{exercise}~\thetcbcounter\ocots@ex@notetext\ocots@ex@pointstext~:}}}
+  title={\ocots@ex@mark\ocotsstring{exercise}~\thetcbcounter\ocots@ex@notetext\ocots@ex@pointstext\ocots@colon}}}
 
 % ---------------------------------------------------------------------------
 % Pilotage depuis le document
