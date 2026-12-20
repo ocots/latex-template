@@ -10,6 +10,10 @@ dans la PR de version, dont la fusion pose le tag. Politique de version : [READM
 
 ## Non publié
 
+---
+
+## v1.21.1 — 2026-12-20
+
 ### Corrigé
 
 - **Deux-points des titres en anglais** : avec `lang=en`, les titres composés par le template gardaient l'espace insécable du français (`Exercise 1.4.1 (solution p. 5) :`). Chaque fichier de langue définit désormais `\ocots@colon` (`~:` en français, `:` en anglais), que les titres d'exercice et de corrigé, les lignes de barème, `supplement`, `reminder`, les annotations de brouillon et la bannière d'article utilisent. `make check` relit `variants/en-end.pdf` avec `check-colon.sh` (ocots/latex-template#150).
