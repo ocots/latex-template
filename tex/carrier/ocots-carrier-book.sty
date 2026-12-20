@@ -40,6 +40,9 @@
 
 \setcounter{secnumdepth}{4}
 \setcounter{tocdepth}{2}
+% Seuls les numeros de page portent la couleur des liens, pas tout le texte
+% (comme ocots-paper) : la table des matieres reste dans l'encre.
+\hypersetup{linktoc=page}
 
 % ---------------------------------------------------------------------------
 % Titres
@@ -149,9 +152,14 @@
 % ---------------------------------------------------------------------------
 % Page de titre
 %
-% Utilise \title, \subtitle, \department, \author, \date et l'option institution=.
+% Utilise \title, \subtitle, \department, \author, \date, \version et
+% l'option institution=.
 \newcommand{\ocots@subtitle}{}
 \newcommand{\subtitle}[1]{\renewcommand{\ocots@subtitle}{#1}}
+% La version du document (numero, lien vers le journal des versions...),
+% imprimee en petit sous la date. Facultative.
+\newcommand{\ocots@version}{}
+\newcommand{\version}[1]{\renewcommand{\ocots@version}{#1}}
 \newcommand{\ocots@department}{}
 \newcommand{\department}[1]{\renewcommand{\ocots@department}{#1}}
 
@@ -173,6 +181,9 @@
     {\Large\@author\par}
     \vspace{1em}
     {\large\@date\par}
+    \ifx\ocots@version\@empty\else
+      \vspace{0.8em}{\small\ocots@version\par}
+    \fi
     \vfill
     \ocotslogos[1.5cm]\par
     \vspace{2cm}

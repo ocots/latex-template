@@ -787,11 +787,15 @@ contribue pas au total calculé.
 \title{…}   \author{Prénom \textsc{Nom}}   \date{\today}
 \subtitle{…}                    % facultatif
 \department{…}                 % affiliation facultative
+\version{…}                    % facultatif : version, en petit sous la date
 \makeindex                      % si un index est voulu
 \begin{document}
 \maketitle
 \tableofcontents
 ```
+
+Dans la table des matières, seuls les numéros de page sont des liens et portent
+leur couleur ; le texte des entrées reste dans l'encre (comme `ocots-paper`).
 
 ### Logos
 

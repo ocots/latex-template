@@ -74,6 +74,8 @@ par défaut (`ocots`) — ce ne sont pas des comparaisons de thème, voir plus b
 | `qed-lone.tex` | test négatif : une preuve et un exemple finis par une liste sans `\qedhere`, que `check-qed.sh` doit signaler |
 | `td-numbering.tex` | TD sans section : boîtes sans numéro de section (« Remarque 1 »), questions et sous-questions citées par `\ref` (2.2, 2.2.2) (lu par `check-td-numbering.sh`) |
 | `spacing.tex` | test d'espacement : un `\footnotetext` entre deux boîtes ne double pas l'espace (lu par `check-spacing.sh`) |
+| `poly-front.tex` | page de garde d'un polycopié : `\version` sous la date, table des matières dont seuls les numéros de page sont des liens (lu par `check-poly-front.sh`) |
+| `poly-front-old.tex` | test négatif : version posée après `\maketitle` et entrées de table des matières entièrement en lien, que `check-poly-front.sh` doit refuser |
 
 `fr-none`, `fr-inline`, `en-end`, `binding` partagent `body.tex`, un corps
 minimal ; `draft` le complète d'une section de notes de travail. `compat.tex`
