@@ -10,6 +10,10 @@ dans la PR de version, dont la fusion pose le tag. Politique de version : [READM
 
 ## Non publié
 
+---
+
+## v1.21.0 — 2026-12-20
+
 ### Modifié
 
 - **Table des matières du polycopié** (`ocots-book`) : seuls les numéros de page sont des liens et prennent la couleur des liens ; le texte des entrées reste dans l'encre, comme dans `ocots-paper` (`linktoc=page`). Toute l'entrée était en bleu (ocourses/demo-course.dev#42).
