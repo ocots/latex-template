@@ -69,6 +69,12 @@
 # externe, avec le bon numero, dans l'ordre, sans renvoi « ?? » ni changement de
 # l'espacement entre boites -- ocots-latex-template#137.
 #
+# `check` relit aussi variants/poly-front.{pdf,log} avec check-poly-front.sh : la
+# version (\version) est sur la page de titre, sous la date, et seuls les numeros
+# de page de la table des matieres sont des liens (linktoc=page) --
+# ocourses/demo-course.dev#42. variants/poly-front-old est le temoin negatif :
+# check-poly-front.sh DOIT le refuser.
+#
 # `check` refuse aussi un label multiplement defini dans variants/compat : une
 # boite de l'ancienne syntaxe a clef vide (`\begin{mydefinition}{Titre}{}',
 # `myexercisecb<>') ne pose pas d'etiquette -- elle posait le prefixe seul,
@@ -107,7 +113,7 @@ VARIANTS := fr-none fr-inline en-end compat header-article slides-hook slides-ap
             paper-preprint paper-draft paper-fr paper-index \
             paper-cleveref paper-cleveref-fr spacing qed-lone slides-qed-overlay slides-enumerate td-numbering \
             answerspace-none answerspace-inline solutions-end solutions-headings \
-            float-in-box
+            float-in-box poly-front poly-front-old
 
 # Le template est trouvé par TEXINPUTS : les documents n'ont plus de chemin
 # relatif à tenir à jour, contrairement au \relativePath de la v0 (défaut D12).
@@ -279,6 +285,21 @@ check:
 	    echo "  variants/float-in-box : FLOTTANTS DIFFERES ERRONES"; echo "$$bad" | sed 's/^/      /'; status=1; }; \
 	else \
 	  echo "  variants/float-in-box : PDF non produit"; status=1; \
+	fi; \
+	if [ -f variants/poly-front.pdf ] && [ -f variants/build/poly-front.log ]; then \
+	  bad=$$(./check-poly-front.sh variants/poly-front.pdf variants/build/poly-front.log 2>&1) || { \
+	    echo "  variants/poly-front : PAGE DE GARDE ERRONEE"; echo "$$bad" | sed 's/^/      /'; status=1; }; \
+	else \
+	  echo "  variants/poly-front : PDF non produit"; status=1; \
+	fi; \
+	if [ -f variants/poly-front-old.pdf ] && [ -f variants/build/poly-front-old.log ]; then \
+	  if ./check-poly-front.sh variants/poly-front-old.pdf variants/build/poly-front-old.log >/dev/null 2>&1; then \
+	    echo "  variants/poly-front-old : ERREUR (ancienne page de garde non detectee)"; status=1; \
+	  else \
+	    echo "  variants/poly-front-old : rejet attendu"; \
+	  fi; \
+	else \
+	  echo "  variants/poly-front-old : PDF non produit"; status=1; \
 	fi; \
 	if [ -f themes/ocots/poly.pdf ]; then \
 	  dups=$$(./check-numbering.sh themes/ocots/poly.pdf 2>&1) || { \

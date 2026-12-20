@@ -1,0 +1,28 @@
+% Temoin negatif de check-poly-front.sh : la page de garde d'avant
+% ocourses/demo-course.dev#42. La version est posee apres \maketitle (elle
+% tombe en haut de la page ii) et toute l'entree de la table des matieres est
+% un lien (linktoc=all). check-poly-front.sh DOIT la refuser, sinon le
+% detecteur est casse et le test positif ne prouve plus rien.
+\documentclass[11pt,twoside]{ocots-book}
+\usepackage[lang=fr, theme=ocots, solutions=none, math=analysis]{ocots}
+
+\title{Variante : page de garde (ancienne)}
+\author{Prénom \textsc{Nom}}
+\date{DATECHECK 2026-2027}
+
+\hypersetup{linktoc=all}
+\makeatletter
+\AtBeginDocument{\typeout{TOCCHECK linktoc=\number\Hy@linktoc}}
+\makeatother
+
+\begin{document}
+
+\maketitle
+\begin{center}\small VERSIONCHECK v1.2.3\end{center}
+\tableofcontents
+
+\chapter{Premier chapitre}
+\section{Une section}
+Un paragraphe.
+
+\end{document}

@@ -1,0 +1,30 @@
+% Variante de non-regression : la page de garde d'un polycopie (ocots-book).
+% Lue par check-poly-front.sh :
+%   - \version{...} s'imprime sur la page de titre, sous la date, et non plus
+%     seule en haut de la page ii (ocourses/demo-course.dev#42) ;
+%   - dans la table des matieres, seuls les numeros de page sont des liens
+%     (linktoc=page) : le texte reste dans l'encre, comme dans ocots-paper.
+% Le marqueur VERSIONCHECK porte la version ; TOCCHECK, ecrit dans le
+% journal, donne le reglage linktoc de hyperref (2 = page).
+\documentclass[11pt,twoside]{ocots-book}
+\usepackage[lang=fr, theme=ocots, solutions=none, math=analysis]{ocots}
+
+\title{Variante : page de garde}
+\author{Prénom \textsc{Nom}}
+\date{DATECHECK 2026-2027}
+\version{VERSIONCHECK v1.2.3}
+
+\makeatletter
+\AtBeginDocument{\typeout{TOCCHECK linktoc=\number\Hy@linktoc}}
+\makeatother
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\chapter{Premier chapitre}
+\section{Une section}
+Un paragraphe.
+
+\end{document}
