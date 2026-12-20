@@ -274,6 +274,12 @@ check:
 	else \
 	  echo "  variants/solutions-end : PDF non produit"; status=1; \
 	fi; \
+	if [ -f variants/en-end.pdf ]; then \
+	  bad=$$(./check-colon.sh variants/en-end.pdf 2>&1) || { \
+	    echo "  variants/en-end : DEUX-POINTS ERRONES"; echo "$$bad" | sed 's/^/      /'; status=1; }; \
+	else \
+	  echo "  variants/en-end : PDF non produit"; status=1; \
+	fi; \
 	if [ -f variants/solutions-headings.pdf ]; then \
 	  bad=$$(./check-solution-headings.sh variants/solutions-headings.pdf 2>&1) || { \
 	    echo "  variants/solutions-headings : INTERTITRES DE CORRIGES ERRONES"; echo "$$bad" | sed 's/^/      /'; status=1; }; \

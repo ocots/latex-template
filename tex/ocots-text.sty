@@ -86,7 +86,7 @@
     {Remove the work mark or compile with mode=draft.}}
 \newcommand{\notework}[1]{%
   \ifocots@strictwork\ocots@workerror{notework}\else
-    \ifocots@draft{\color{\ocotscolor{emph-c}}\ocotsstring{note}~:~#1}\fi
+    \ifocots@draft{\color{\ocotscolor{emph-c}}\ocotsstring{note}\ocots@colon~#1}\fi
   \fi}
 \newcommand{\noteinmargin}[1]{%
   \ifocots@strictwork\ocots@workerror{noteinmargin}\else
@@ -94,11 +94,11 @@
   \fi}
 \newcommand{\worktodo}[1]{%
   \ifocots@strictwork\ocots@workerror{todo}\else
-    \ifocots@draft\noindent{\color{\ocotscolor{emph-b}}\itshape\ocotsstring{todo}~: #1}\par\fi
+    \ifocots@draft\noindent{\color{\ocotscolor{emph-b}}\itshape\ocotsstring{todo}\ocots@colon{} #1}\par\fi
   \fi}
 \newcommand{\workopen}[1]{%
   \ifocots@strictwork\ocots@workerror{open}\else
-    \ifocots@draft\noindent{\color{\ocotscolor{emph-b}}\itshape\ocotsstring{open}~: #1}\par\fi
+    \ifocots@draft\noindent{\color{\ocotscolor{emph-b}}\itshape\ocotsstring{open}\ocots@colon{} #1}\par\fi
   \fi}
 
 % Bloc de notes de travail, exclu hors mode draft.

@@ -31,6 +31,10 @@
 \def\ocots@intervalopenleft{]}
 \def\ocots@intervalopenright{[}
 
+% Ponctuation : deux-points des titres composes par le template.
+% En francais, espace insecable avant le deux-points.
+\def\ocots@colon{~:}
+
 % --------------------------------------------------------------------------
 % Environnements
 \ocotssetstring{theorem}{Théorème}
