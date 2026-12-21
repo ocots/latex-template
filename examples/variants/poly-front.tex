@@ -2,6 +2,7 @@
 % Lue par check-poly-front.sh :
 %   - \version{...} s'imprime sur la page de titre, sous la date, et non plus
 %     seule en haut de la page ii (ocourses/demo-course.dev#42) ;
+%   - \notice{...} s'imprime au bas de la meme page, au-dessus des logos ;
 %   - dans la table des matieres, seuls les numeros de page sont des liens
 %     (linktoc=page) : le texte reste dans l'encre, comme dans ocots-paper.
 % Le marqueur VERSIONCHECK porte la version ; TOCCHECK, ecrit dans le
@@ -13,6 +14,7 @@
 \author{Prénom \textsc{Nom}}
 \date{DATECHECK 2026-2027}
 \version{VERSIONCHECK v1.2.3}
+\notice{NOTICECHECK comment ce cours est fait}
 
 \makeatletter
 \AtBeginDocument{\typeout{TOCCHECK linktoc=\number\Hy@linktoc}}

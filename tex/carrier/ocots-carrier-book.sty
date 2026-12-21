@@ -152,14 +152,18 @@
 % ---------------------------------------------------------------------------
 % Page de titre
 %
-% Utilise \title, \subtitle, \department, \author, \date, \version et
-% l'option institution=.
+% Utilise \title, \subtitle, \department, \author, \date, \version,
+% \notice et l'option institution=.
 \newcommand{\ocots@subtitle}{}
 \newcommand{\subtitle}[1]{\renewcommand{\ocots@subtitle}{#1}}
 % La version du document (numero, lien vers le journal des versions...),
 % imprimee en petit sous la date. Facultative.
 \newcommand{\ocots@version}{}
 \newcommand{\version}[1]{\renewcommand{\ocots@version}{#1}}
+% Une notice courte (licence, « comment ce cours est fait »...), imprimee en
+% petit au bas de la page de titre, au-dessus des logos. Facultative.
+\newcommand{\ocots@notice}{}
+\newcommand{\notice}[1]{\renewcommand{\ocots@notice}{#1}}
 \newcommand{\ocots@department}{}
 \newcommand{\department}[1]{\renewcommand{\ocots@department}{#1}}
 
@@ -185,6 +189,10 @@
       \vspace{0.8em}{\small\ocots@version\par}
     \fi
     \vfill
+    \ifx\ocots@notice\@empty\else
+      {\small\ocots@notice\par}
+      \vspace{1.5em}
+    \fi
     \ocotslogos[1.5cm]\par
     \vspace{2cm}
   \end{titlepage}}
