@@ -10,6 +10,10 @@ dans la PR de version, dont la fusion pose le tag. Politique de version : [READM
 
 ## Non publié
 
+### Ajouté
+
+- **Institutions machine-readable** : `institutions.json` déclare les identifiants de `institution=`, le nom accessible de chaque établissement et son fichier de logo, pour les outils hors LaTeX. La représentation LaTeX `tex/ocots-institutions.def` est générée depuis cette source et vérifiée par `.github/scripts/verifier-institutions` ; ajouter un établissement ne demande plus d'éditer `ocots-institution.sty` (ocourses/demo-course.dev#69).
+
 ---
 
 ## v1.21.1 — 2026-12-20

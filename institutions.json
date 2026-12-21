@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "description": "Établissements connus de l'option institution= et les chemins de leurs logos, relatifs à la racine du dépôt. Source canonique pour les outils hors LaTeX ; tex/ocots-institutions.def en est généré.",
+  "institutions": {
+    "n7": {
+      "nom": "Toulouse INP — ENSEEIHT",
+      "logo": "assets/logos/Logo-toulouse-inp-N7.png"
+    },
+    "inp": {
+      "nom": "Toulouse INP",
+      "logo": "assets/logos/LOGO_INP_N7.png"
+    },
+    "insa": {
+      "nom": "INSA Toulouse",
+      "logo": "assets/logos/logo-insa.png"
+    },
+    "uftmp": {
+      "nom": "Université fédérale de Toulouse Midi-Pyrénées",
+      "logo": "assets/logos/LOGO_UFTMP.jpg"
+    },
+    "tse": {
+      "nom": "Toulouse School of Economics",
+      "logo": "assets/logos/logo-TSE.png"
+    }
+  }
+}

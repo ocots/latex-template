@@ -1,9 +1,10 @@
 name: Vocabulaire
 
 # vocabulaire.json est lu par les outils (ocots-lint) à la place de noms
-# d'environnements codés en dur : il doit dire vrai. Confronté à tex/ à
-# chaque PR et sur main ; les tests du script vérifient qu'il refuse ce qu'il
-# doit refuser.
+# d'environnements codés en dur : il doit dire vrai. institutions.json est la
+# source canonique des logos d'établissements pour les outils hors LaTeX. Les
+# deux contrats sont confrontés aux sources à chaque PR et sur main ; les tests
+# vérifient que les scripts refusent ce qu'ils doivent refuser.
 
 on:
   pull_request:
@@ -19,4 +20,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: .github/scripts/verifier-vocabulaire
+      - run: .github/scripts/verifier-institutions
       - run: python3 -m unittest discover -s .github/scripts/tests -v

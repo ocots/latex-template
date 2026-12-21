@@ -10,15 +10,13 @@
 % texCoursN7 — et dont l'absence ici empechait les sujets d'examen du depot de
 % compiler (defaut D13).
 %
-% Ajouter un etablissement : deposer l'image dans assets/logos/ et ajouter une
-% ligne ci-dessous.
+% Ajouter un etablissement : deposer l'image dans assets/logos/, l'ajouter a
+% institutions.json, puis regenerer tex/ocots-institutions.def par
+% .github/scripts/verifier-institutions --ecrire.
 
-% Nom de fichier de chaque logo (trouve via TEXINPUTS, cf. README).
-\@namedef{ocots@logo@n7}{Logo-toulouse-inp-N7}
-\@namedef{ocots@logo@inp}{LOGO_INP_N7}
-\@namedef{ocots@logo@insa}{logo-insa}
-\@namedef{ocots@logo@uftmp}{LOGO_UFTMP}
-\@namedef{ocots@logo@tse}{logo-TSE}
+% Nom de fichier de chaque logo (trouve via TEXINPUTS, cf. README), genere
+% depuis institutions.json : les outils hors LaTeX lisent la meme source.
+\input{ocots-institutions.def}
 
 % Hauteur par defaut, ajustable par le support.
 \newcommand{\ocotslogoheight}{1.2cm}

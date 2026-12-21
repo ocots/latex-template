@@ -44,8 +44,8 @@ class Depot(unittest.TestCase):
 class Generation(unittest.TestCase):
     def test_la_generation_enleve_l_extension_et_trie(self):
         data = {"institutions": {
-            "zz": {"nom": "Zed", "logo": "logo-Z.png"},
-            "aa": {"nom": "A", "logo": "logo-A.jpg"},
+            "zz": {"nom": "Zed", "logo": "assets/logos/logo-Z.png"},
+            "aa": {"nom": "A", "logo": "assets/logos/logo-A.jpg"},
         }}
         self.assertEqual(vi.generer(data), "\n".join([
             "% genere depuis institutions.json ; ne pas editer.",
@@ -68,7 +68,7 @@ class Refus(unittest.TestCase):
         (self.racine / "assets/logos").mkdir(parents=True)
         (self.racine / "tex").mkdir()
         (self.racine / "assets/logos/logo.png").write_bytes(b"png")
-        self.data = {"schema": 1, "institutions": {"aa": {"nom": "A", "logo": "logo.png"}}}
+        self.data = {"schema": 1, "institutions": {"aa": {"nom": "A", "logo": "assets/logos/logo.png"}}}
 
     def ecrire(self, data=None):
         data = self.data if data is None else data
