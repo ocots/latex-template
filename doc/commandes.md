@@ -788,6 +788,9 @@ contribue pas au total calculé.
 \subtitle{…}                    % facultatif
 \department{…}                 % affiliation facultative
 \version{…}                    % facultatif : version, en petit sous la date
+\notice{…}                     % facultatif : notice courte, en petit au bas de la
+                                % page de titre, au-dessus des logos (licence,
+                                % « comment ce cours est fait »…)
 \makeindex                      % si un index est voulu
 \begin{document}
 \maketitle

@@ -10,6 +10,10 @@ dans la PR de version, dont la fusion pose le tag. Politique de version : [READM
 
 ## Non publié
 
+### Ajouté
+
+- **`\notice{…}`** (`ocots-book`) : une notice courte — licence, « comment ce cours est fait »… — imprimée en petit au bas de la page de titre, au-dessus des logos. Facultative ; absente, rien ne change (ocourses/demo-course.dev#68).
+
 ---
 
 ## v1.21.1 — 2026-12-20
