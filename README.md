@@ -214,8 +214,9 @@ support, après coup.
 - un **module de macros maths** — un fichier `tex/math/ocots-math-<nom>.sty`,
   chargé par `math=<nom>` ;
 - un **thème** ou un **preset** — voir [`doc/themes.md`](doc/themes.md) ;
-- un **établissement** — image dans `assets/logos/` + une ligne dans
-  `tex/ocots-institution.sty` ;
+- un **établissement** — image dans `assets/logos/` + une entrée dans
+  [`institutions.json`](institutions.json), puis
+  `.github/scripts/verifier-institutions --ecrire` ;
 - un **environnement** — le déclarer aussi dans
   [`vocabulaire.json`](vocabulaire.json), avec sa famille (voir ci-dessous).
 

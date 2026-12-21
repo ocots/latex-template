@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Vérifie ou régénère la représentation LaTeX des institutions.
+
+    .github/scripts/verifier-institutions           vérification
+    .github/scripts/verifier-institutions --ecrire  régénère tex/ocots-institutions.def
+
+`institutions.json` est la source canonique, lue aussi par les outils hors
+LaTeX. `tex/ocots-institutions.def` est la représentation consommée par
+`ocots-institution.sty` ; ce script garantit qu'elle en est bien générée.
+"""
+
+import json
+import pathlib
+import re
+import sys
+
+SCHEMA = 1
+CLEFS = {"nom", "logo"}
+IDENTIFIANT = re.compile(r"[a-z0-9]+\Z")
+LOGO = re.compile(r"assets/logos/[A-Za-z0-9_.-]+\.(?:png|jpg|jpeg|pdf)\Z")
+
+
+def generer(data):
+    """Le contenu de tex/ocots-institutions.def, dans un ordre stable."""
+    lignes = ["% genere depuis institutions.json ; ne pas editer."]
+    for identifiant in sorted(data["institutions"]):
+        logo = pathlib.PurePath(data["institutions"][identifiant]["logo"]).stem
+        lignes.append(rf"\@namedef{{ocots@logo@{identifiant}}}{{{logo}}}")
+    return "\n".join(lignes) + "\n"
+
+
+def valider(data, racine):
+    """Les erreurs de `institutions.json`, sans la fraîcheur du fichier généré."""
+    erreurs = []
+    if not isinstance(data, dict):
+        return ["institutions.json : un objet JSON est attendu"]
+    if data.get("schema") != SCHEMA:
+        erreurs.append(f"schéma {data.get('schema')!r} : ce script lit le schéma {SCHEMA}")
+    institutions = data.get("institutions")
+    if not isinstance(institutions, dict) or not institutions:
+        erreurs.append("institutions : un objet non vide est attendu")
+        return erreurs
+
+    logos_vus = {}
+    for identifiant, entree in sorted(institutions.items()):
+        if not IDENTIFIANT.fullmatch(identifiant):
+            erreurs.append(f"{identifiant} : identifiant invalide (minuscules et chiffres)")
+        if not isinstance(entree, dict):
+            erreurs.append(f"{identifiant} : un objet est attendu")
+            continue
+        inconnues = sorted(set(entree) - CLEFS)
+        if inconnues:
+            erreurs.append(f"{identifiant} : clefs inconnues {', '.join(inconnues)}")
+        manquantes = sorted(CLEFS - set(entree))
+        if manquantes:
+            erreurs.append(f"{identifiant} : clefs manquantes {', '.join(manquantes)}")
+            continue
+        if not isinstance(entree["nom"], str) or not entree["nom"].strip():
+            erreurs.append(f"{identifiant} : nom vide ou absent")
+        logo = entree["logo"]
+        if not isinstance(logo, str) or not LOGO.fullmatch(logo):
+            erreurs.append(f"{identifiant} : le logo doit être un chemin assets/logos/... "
+                           "(png, jpg, jpeg ou pdf, sans traversée)")
+            continue
+        if logo in logos_vus:
+            erreurs.append(f"{identifiant} : le logo {logo} est déjà utilisé par {logos_vus[logo]}")
+        logos_vus[logo] = identifiant
+        if ".." in pathlib.PurePath(logo).parts:
+            erreurs.append(f"{identifiant} : le logo {logo} sort de assets/logos")
+            continue
+        if not (racine / logo).is_file():
+            erreurs.append(f"{identifiant} : {logo} introuvable")
+    return erreurs
+
+
+def verifier(racine):
+    """Les erreurs du dépôt : source invalide ou représentation LaTeX pas à jour."""
+    racine = pathlib.Path(racine)
+    try:
+        data = json.loads((racine / "institutions.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return [f"institutions.json illisible : {e}"]
+    erreurs = valider(data, racine)
+    genere = racine / "tex/ocots-institutions.def"
+    try:
+        lu = genere.read_text(encoding="utf-8")
+    except OSError as e:
+        erreurs.append(f"tex/ocots-institutions.def illisible : {e}")
+    else:
+        if not erreurs and lu != generer(data):
+            erreurs.append("tex/ocots-institutions.def n'est pas à jour : "
+                           "lancer .github/scripts/verifier-institutions --ecrire")
+    return erreurs
+
+
+def main(argv):
+    if argv not in ([], ["--ecrire"]):
+        print("usage : verifier-institutions [--ecrire]", file=sys.stderr)
+        return 2
+    racine = pathlib.Path(__file__).resolve().parents[2]
+    if argv == ["--ecrire"]:
+        try:
+            data = json.loads((racine / "institutions.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            print(f"institutions.json illisible : {e}", file=sys.stderr)
+            return 1
+        erreurs = valider(data, racine)
+        if erreurs:
+            for e in erreurs:
+                print(f"institutions.json — {e}", file=sys.stderr)
+            return 1
+        (racine / "tex/ocots-institutions.def").write_text(generer(data), encoding="utf-8")
+        print("tex/ocots-institutions.def régénéré")
+    erreurs = verifier(racine)
+    for e in erreurs:
+        print(f"institutions.json — {e}", file=sys.stderr)
+    if not erreurs:
+        data = json.loads((racine / "institutions.json").read_text(encoding="utf-8"))
+        print(f"institutions.json : {len(data['institutions'])} institutions, "
+              "tex/ocots-institutions.def à jour")
+    return 1 if erreurs else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

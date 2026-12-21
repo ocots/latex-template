@@ -809,7 +809,9 @@ accolades). Pour un en-tête de TD ou d'examen, le support utilise
 seule ligne à une hauteur commune, y compris `uftmp`. La disposition spéciale
 de `uftmp` (grand à gauche, établissements empilés à droite) reste réservée
 aux pages de titre. Ajouter un établissement = déposer l'image dans
-`assets/logos/` + une ligne dans `ocots-institution.sty`.
+`assets/logos/`, ajouter son entrée dans `institutions.json`, puis régénérer
+`tex/ocots-institutions.def` avec `.github/scripts/verifier-institutions
+--ecrire`.
 
 Les pages de titre des polycopiés et des diapositives ne sont pas concernées
 par le placement des logos dans l'en-tête article.
