@@ -3,13 +3,16 @@
 #
 # - La version (\version{...}) est sur la page de titre, sous la date ; elle
 #   tombait seule en haut de la page ii (ocourses/demo-course.dev#42).
+# - La notice (\notice{...}) est au bas de la page de titre, apres la version
+#   dans l'ordre de lecture.
 # - Dans la table des matieres, seuls les numeros de page sont des liens
 #   (linktoc=page de hyperref, qui vaut 2) : toute l'entree prenait la couleur
 #   des liens.
 # Defauts silencieux : le document compile sans avertissement.
 #
 # Convention, posee par variants/poly-front.tex : la date contient
-# « DATECHECK », la version « VERSIONCHECK », et le journal une ligne
+# « DATECHECK », la version « VERSIONCHECK », la notice « NOTICECHECK »,
+# et le journal une ligne
 # « TOCCHECK linktoc=<n> ». Temoin negatif : variants/poly-front-old.tex.
 #
 # Usage : check-poly-front.sh <fichier.pdf> <fichier.log>
@@ -34,9 +37,9 @@ if ! command -v pdftotext >/dev/null 2>&1; then
 fi
 
 title=$(pdftotext -enc UTF-8 -f 1 -l 1 "$pdf" - 2>/dev/null)
-order=$(printf '%s\n' "$title" | grep -aoE 'DATECHECK|VERSIONCHECK' | tr '\n' ' ')
-if [ "$order" != "DATECHECK VERSIONCHECK " ]; then
-  echo "page de titre : la date puis la version attendues, trouve : ${order:-rien}"
+order=$(printf '%s\n' "$title" | grep -aoE 'DATECHECK|VERSIONCHECK|NOTICECHECK' | tr '\n' ' ')
+if [ "$order" != "DATECHECK VERSIONCHECK NOTICECHECK " ]; then
+  echo "page de titre : la date, la version puis la notice attendues, trouve : ${order:-rien}"
   status=1
 fi
 
