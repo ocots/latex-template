@@ -12,11 +12,18 @@ dans la PR de version, dont la fusion pose le tag. Politique de version : [READM
 
 ---
 
-## v1.22.0 — 2026-12-21
+## v1.23.0 — 2026-12-21
 
 ### Ajouté
 
 - **Institutions machine-readable** : `institutions.json` déclare les identifiants de `institution=`, le nom accessible de chaque établissement et son fichier de logo, pour les outils hors LaTeX. La représentation LaTeX `tex/ocots-institutions.def` est générée depuis cette source et vérifiée par `.github/scripts/verifier-institutions` ; ajouter un établissement ne demande plus d'éditer `ocots-institution.sty` (ocourses/demo-course.dev#69).
+
+---
+
+## v1.22.0 — 2026-12-21
+
+### Ajouté
+
 - **`\notice{…}`** (`ocots-book`) : une notice courte — licence, « comment ce cours est fait »… — imprimée en petit au bas de la page de titre, au-dessus des logos. Facultative ; absente, rien ne change (ocourses/demo-course.dev#68).
 
 ---
