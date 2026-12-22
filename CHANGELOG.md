@@ -10,6 +10,10 @@ dans la PR de version, dont la fusion pose le tag. Politique de version : [READM
 
 ## Non publié
 
+### Ajouté
+
+- **`\notice{…}`** pour les TD et les examens (`ocots-td`, `ocots-exam`) : une notice courte (journal des versions, licence…), en petit à droite du pied de la première page, et d'elle seule. Même commande que pour le polycopié, où elle est au bas de la page de titre. Facultative ; absente, rien ne change (ocourses/demo-course.dev#127).
+
 ---
 
 ## v1.23.0 — 2026-12-21

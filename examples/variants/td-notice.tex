@@ -1,0 +1,23 @@
+% Variante de non-regression : la notice d'un TD (\notice), dans le pied de la
+% premiere page seulement (ocourses/demo-course.dev#127). Lue par
+% check-td-notice.sh, qui cherche le marqueur NOTICECHECK page par page.
+\documentclass[11pt]{ocots-td}
+\usepackage[lang=fr, theme=ocots, solutions=none, math=analysis, institution={n7}]{ocots}
+
+\title{Variante : notice d'un TD}
+\shorttitle{Variante : notice d'un TD}
+\numero{TD 0}
+\date{2026-2027}
+\discipline{Template ocots}
+\notice{\href{https://example.org/journal.html}{NOTICECHECK journal des versions}}
+\begin{document}
+
+\maketitle
+
+Première page.
+
+\newpage
+
+Seconde page.
+
+\end{document}

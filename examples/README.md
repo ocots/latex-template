@@ -76,6 +76,8 @@ par défaut (`ocots`) — ce ne sont pas des comparaisons de thème, voir plus b
 | `spacing.tex` | test d'espacement : un `\footnotetext` entre deux boîtes ne double pas l'espace (lu par `check-spacing.sh`) |
 | `poly-front.tex` | page de garde d'un polycopié : `\version` sous la date, table des matières dont seuls les numéros de page sont des liens (lu par `check-poly-front.sh`) |
 | `poly-front-old.tex` | test négatif : version posée après `\maketitle` et entrées de table des matières entièrement en lien, que `check-poly-front.sh` doit refuser |
+| `td-notice.tex` | TD de deux pages avec `\notice` : dans le pied de la première page seulement (lu par `check-td-notice.sh`) |
+| `td-notice-every.tex` | test négatif : la notice posée dans le pied de chaque page, que `check-td-notice.sh` doit refuser |
 
 `fr-none`, `fr-inline`, `en-end`, `binding` partagent `body.tex`, un corps
 minimal ; `draft` le complète d'une section de notes de travail. `compat.tex`

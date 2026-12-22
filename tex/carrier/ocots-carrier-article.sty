@@ -26,10 +26,14 @@
 %   \title{...}       \shorttitle{...}   titre long / titre des pages suivantes
 %   \numero{...}      \date{...}         reference du document / annee
 %   \discipline{...}  \promotion{...}    matiere / public
+%   \notice{...}                        facultatif : notice courte, en petit dans le
+%                                       pied de la premiere page (meme commande que
+%                                       celle du polycopie, sur sa page de titre)
 \newcommand{\ocots@shorttitle}{}
 \newcommand{\ocots@numero}{}
 \newcommand{\ocots@discipline}{}
 \newcommand{\ocots@promotion}{}
+\newcommand{\ocots@notice}{}
 \newcommand{\ocots@duration}{}
 \newcommand{\ocots@documents}{}
 \newcommand{\ocots@calculator}{}
@@ -59,6 +63,7 @@
 \newcommand{\numero}[1]{\renewcommand{\ocots@numero}{#1}}
 \newcommand{\discipline}[1]{\renewcommand{\ocots@discipline}{#1}}
 \newcommand{\promotion}[1]{\renewcommand{\ocots@promotion}{#1}}
+\newcommand{\notice}[1]{\renewcommand{\ocots@notice}{#1}}
 \newcommand{\duree}[1]{\renewcommand{\ocots@duration}{#1}\ocots@hasexamdatatrue\ocots@hasdurationtrue}
 \newcommand{\documents}[1]{\renewcommand{\ocots@documents}{#1}\ocots@hasexamdatatrue\ocots@hasdocumentstrue}
 \newcommand{\calculatrice}[1]{\renewcommand{\ocots@calculator}{#1}\ocots@hasexamdatatrue\ocots@hascalculatortrue}
@@ -103,7 +108,8 @@
   \fancyhead[L]{\ocotslogosheader[0.9cm]}%
   \fancyhead[C]{{\scriptsize\emph{\ocots@promotion}\\[-2pt]\textsc{\ocots@discipline}}}%
   \fancyhead[R]{{\scriptsize\@date\\[-2pt]\ocots@numero}}%
-  \fancyfoot[C]{\textrm{\thepage}}}
+  \fancyfoot[C]{\textrm{\thepage}}%
+  \fancyfoot[R]{{\footnotesize\ocots@notice}}}
 
 % ---------------------------------------------------------------------------
 % Numerotation des boites
