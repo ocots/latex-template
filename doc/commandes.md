@@ -735,6 +735,7 @@ Classes `ocots-td` et `ocots-exam`. Métadonnées portées par les en-têtes :
 | `\date{…}` | année |
 | `\discipline{…}` | matière |
 | `\promotion{…}` | public |
+| `\notice{…}` | facultatif : notice courte, en petit à droite du pied de la première page |
 
 Sur `ocots-td` et `ocots-exam`, `\maketitle` compose le titre sous un
 en-tête de première page (`plain`) : les logos sont à gauche, la promotion et

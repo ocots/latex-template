@@ -75,6 +75,10 @@
 # ocourses/demo-course.dev#42. variants/poly-front-old est le temoin negatif :
 # check-poly-front.sh DOIT le refuser.
 #
+# `check` relit aussi variants/td-notice.pdf avec check-td-notice.sh : la notice
+# (\notice) d'un TD est dans le pied de la premiere page, et d'elle seule --
+# ocourses/demo-course.dev#127. variants/td-notice-every est le temoin negatif.
+#
 # `check` refuse aussi un label multiplement defini dans variants/compat : une
 # boite de l'ancienne syntaxe a clef vide (`\begin{mydefinition}{Titre}{}',
 # `myexercisecb<>') ne pose pas d'etiquette -- elle posait le prefixe seul,
@@ -113,7 +117,7 @@ VARIANTS := fr-none fr-inline en-end compat header-article slides-hook slides-ap
             paper-preprint paper-draft paper-fr paper-index \
             paper-cleveref paper-cleveref-fr spacing qed-lone slides-qed-overlay slides-enumerate td-numbering \
             answerspace-none answerspace-inline solutions-end solutions-headings \
-            float-in-box poly-front poly-front-old
+            float-in-box poly-front poly-front-old td-notice td-notice-every
 
 # Le template est trouvé par TEXINPUTS : les documents n'ont plus de chemin
 # relatif à tenir à jour, contrairement au \relativePath de la v0 (défaut D12).
@@ -306,6 +310,21 @@ check:
 	  fi; \
 	else \
 	  echo "  variants/poly-front-old : PDF non produit"; status=1; \
+	fi; \
+	if [ -f variants/td-notice.pdf ]; then \
+	  bad=$$(./check-td-notice.sh variants/td-notice.pdf 2>&1) || { \
+	    echo "  variants/td-notice : NOTICE DE TD ERRONEE"; echo "$$bad" | sed 's/^/      /'; status=1; }; \
+	else \
+	  echo "  variants/td-notice : PDF non produit"; status=1; \
+	fi; \
+	if [ -f variants/td-notice-every.pdf ]; then \
+	  if ./check-td-notice.sh variants/td-notice-every.pdf >/dev/null 2>&1; then \
+	    echo "  variants/td-notice-every : ERREUR (notice sur chaque page non detectee)"; status=1; \
+	  else \
+	    echo "  variants/td-notice-every : rejet attendu"; \
+	  fi; \
+	else \
+	  echo "  variants/td-notice-every : PDF non produit"; status=1; \
 	fi; \
 	if [ -f themes/ocots/poly.pdf ]; then \
 	  dups=$$(./check-numbering.sh themes/ocots/poly.pdf 2>&1) || { \
