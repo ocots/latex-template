@@ -10,6 +10,10 @@ dans la PR de version, dont la fusion pose le tag. Politique de version : [READM
 
 ## Non publié
 
+### Corrigé
+
+- **Titres invisibles** : avec la classe `ocots-paper`, et avec `boxform=plain` dans tous les thèmes, le titre de certains énoncés et exercices s'imprimait en blanc sur blanc (seul le « . » apparaissait). Il est désormais noir. Le harnais `examples/` refuse un mot présent dans le texte du PDF mais invisible sur la page (`check-visible-text.sh`).
+
 ---
 
 ## v1.24.0 — 2026-12-22

@@ -1,0 +1,14 @@
+% =====================================================================
+% Test NEGATIF de check-visible-text.sh : ce document DOIT etre rejete.
+%
+% Un mot est compose en blanc sur la page blanche. pdftotext le trouve, l'oeil
+% non. `make check' exige que check-visible-text.sh le signale ; sinon, c'est le
+% detecteur qui est casse, et le test positif sur les enonces ne prouverait
+% plus rien.
+% =====================================================================
+\documentclass[11pt]{ocots-paper}
+\usepackage[lang=fr]{ocots}
+
+\begin{document}
+Un mot visible, puis un mot \textcolor{white}{fantome} invisible.
+\end{document}
