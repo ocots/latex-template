@@ -12,15 +12,19 @@ dans la PR de version, dont la fusion pose le tag. Politique de version : [READM
 
 ---
 
+## v1.25.1 — 2026-12-24
+
+### Corrigé
+
+- **Titres invisibles** : avec la classe `ocots-paper`, et avec `boxform=plain` dans tous les thèmes, le titre de certains énoncés et exercices s'imprimait en blanc sur blanc (seul le « . » apparaissait). Il est désormais noir. Le harnais `examples/` refuse un mot présent dans le texte du PDF mais invisible sur la page (`check-visible-text.sh`).
+
+---
+
 ## v1.25.0 — 2026-12-24
 
 ### Modifié
 
 - **Renvois `cleveref` : le nom est dans le lien.** Le template passe `nameinlink` à `cleveref` : « Théorème 1.2 » est un seul lien, au lieu du seul numéro. Le texte composé ne change pas.
-
-### Corrigé
-
-- **Titres invisibles** : avec la classe `ocots-paper`, et avec `boxform=plain` dans tous les thèmes, le titre de certains énoncés et exercices s'imprimait en blanc sur blanc (seul le « . » apparaissait). Il est désormais noir. Le harnais `examples/` refuse un mot présent dans le texte du PDF mais invisible sur la page (`check-visible-text.sh`).
 
 ---
 
