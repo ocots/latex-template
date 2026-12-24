@@ -8,7 +8,7 @@
 # separe les deux boites :
 #   footnotetext      compare a  ref      (boite, \footnotetext, preuve)
 #   footnotetext-box  compare a  ref-box  (boite, \footnotetext, boite)
-# Le defaut vise (ocots-latex-template#51) est silencieux : l'espace double
+# Le defaut vise (ocots/latex-template#51) est silencieux : l'espace double
 # sans erreur ni avertissement, `make check' ne le voit pas dans les journaux.
 #
 # Usage : check-spacing.sh <fichier.log>

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Verifie les flottants ecrits dans une boite (ocots-latex-template#137).
+# Verifie les flottants ecrits dans une boite (ocots/latex-template#137).
 #
 # Une figure ou une table ecrite dans une preuve, une remarque... est mise en
 # file et posee juste apres la boite la plus externe. variants/float-in-box.tex

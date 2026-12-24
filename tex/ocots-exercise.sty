@@ -136,7 +136,7 @@
 % Une question suit toujours un \par (fin de la question precedente ou du
 % texte d'introduction) : la trivlist s'ouvre en mode vertical, et LaTeX
 % ajouterait \partopsep au \topsep. \partopsep est donc annule, pour que
-% l'ecart entre deux questions soit bien \topsep (ocots-latex-template#122).
+% l'ecart entre deux questions soit bien \topsep (ocots/latex-template#122).
 \NewDocumentEnvironment{question}{!O{}}
   {\def\ocots@as@local{\ocots@as@current}\pgfqkeys{/ocots/question}{#1}%
    \ocots@as@open
@@ -316,7 +316,7 @@
     attach title to upper=~}{%
     % Les questions du corrige repartent de 1 : sans cette remise a zero, le
     % compteur garde la valeur du dernier enonce compose et la numerotation
-    % continue d'un corrige au suivant (ocots-latex-template#123).
+    % continue d'un corrige au suivant (ocots/latex-template#123).
     \setcounter{question}{0}\input{#2}}
 \fi\fi
 
@@ -360,7 +360,7 @@
 %
 % Le marqueur est l'etiquette d'une trivlist, comme celui de `proof' : une
 % liste qui ouvre la correction commence ainsi sur la ligne du marqueur, au
-% lieu de le laisser seul au-dessus d'elle (ocots-latex-template#54).
+% lieu de le laisser seul au-dessus d'elle (ocots/latex-template#54).
 %   - \topsep et \partopsep sont nuls le temps d'ouvrir la trivlist, pour
 %     garder l'espacement d'un simple paragraphe, puis retablis : une liste
 %     interieure doit retrouver le sien ;

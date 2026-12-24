@@ -1,5 +1,5 @@
 #!/bin/sh
-# Verifie la numerotation dans un TD sans section (ocots-latex-template#67).
+# Verifie la numerotation dans un TD sans section (ocots/latex-template#67).
 #
 # Un TD n'a en general pas de \section : les boites numerotees par
 # « section.numero » s'y affichaient « Remarque 0.1 ». Et une question, qui

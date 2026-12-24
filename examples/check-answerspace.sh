@@ -1,5 +1,5 @@
 #!/bin/sh
-# Verifie l'espace de reponse des questions (ocots-latex-template#85).
+# Verifie l'espace de reponse des questions (ocots/latex-template#85).
 #
 # En solutions=none (sujet distribue), une question laisse sous elle la place
 # demandee par \setanswerspace, answerspace= ou space= ; des que les corriges
