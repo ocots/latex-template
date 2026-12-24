@@ -10,6 +10,10 @@ dans la PR de version, dont la fusion pose le tag. Politique de version : [READM
 
 ## Non publié
 
+---
+
+## v1.25.0 — 2026-12-24
+
 ### Modifié
 
 - **Renvois `cleveref` : le nom est dans le lien.** Le template passe `nameinlink` à `cleveref` : « Théorème 1.2 » est un seul lien, au lieu du seul numéro. Le texte composé ne change pas.
