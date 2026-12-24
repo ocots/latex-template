@@ -1,7 +1,7 @@
 #!/bin/sh
 # Verifie les corriges reportes en fin de document (solutions=end).
 #
-# Les questions d'un corrige repartent de 1 (ocots-latex-template#123) : la
+# Les questions d'un corrige repartent de 1 (ocots/latex-template#123) : la
 # boite qui rejoue un corrige ne remettait pas le compteur a zero, et la
 # numerotation continuait d'un corrige au suivant. Defaut silencieux : le
 # document compile sans avertissement.

@@ -5,7 +5,7 @@
 # Le symbole est pose a \end{proof} / \end{example}. Quand la boite se termine
 # par une liste ou une equation hors texte, il passe seul sur une nouvelle
 # ligne, sauf si l'auteur ecrit \qedhere a l'endroit voulu (voir
-# doc/commandes.md, ocots-latex-template#48). Le defaut est silencieux : le
+# doc/commandes.md, ocots/latex-template#48). Le defaut est silencieux : le
 # document compile sans avertissement. Ce script le rend visible.
 #
 # Il arrive aussi qu'une derniere ligne de texte PLEINE rejette le symbole :

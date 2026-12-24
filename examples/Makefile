@@ -26,12 +26,12 @@
 #
 # `check` relit aussi variants/build/spacing.log avec check-spacing.sh : un
 # \footnotetext pose entre deux boites ne doit pas doubler l'espace qui les
-# separe (ocots-latex-template#51). Defaut silencieux lui aussi : l'ecart est
+# separe (ocots/latex-template#51). Defaut silencieux lui aussi : l'ecart est
 # mesure par \pdfsavepos et compare a celui de deux boites consecutives.
 #
 # `check` relit aussi themes/ocots/poly.pdf avec check-qed.sh : aucun symbole
 # de fin (■, □) rejete seul sur sa ligne -- ce que \qedhere evite a la fin
-# d'une liste ou d'une equation (ocots-latex-template#48). variants/qed-lone.pdf
+# d'une liste ou d'une equation (ocots/latex-template#48). variants/qed-lone.pdf
 # est le temoin negatif : check-qed.sh DOIT l'y signaler, sinon le detecteur
 # est casse et le test positif ne prouve plus rien.
 #
@@ -47,17 +47,17 @@
 # `check` relit aussi variants/td-numbering.pdf avec check-td-numbering.sh : dans
 # un TD sans section, les boites ne portent pas de numero de section
 # (« Remarque 1 », pas « Remarque 0.1 »), et une question ou une sous-question
-# se cite par \ref avec le numero affiche (2.2, 2.2.2) -- ocots-latex-template#67.
+# se cite par \ref avec le numero affiche (2.2, 2.2.2) -- ocots/latex-template#67.
 # Defauts silencieux eux aussi.
 #
 # `check` relit aussi variants/answerspace-{none,inline}.pdf avec
 # check-answerspace.sh : une question laisse la place de reponse demandee dans
-# le sujet (solutions=none) et aucune dans le corrige -- ocots-latex-template#85.
+# le sujet (solutions=none) et aucune dans le corrige -- ocots/latex-template#85.
 # Defaut silencieux lui aussi.
 #
 # `check` relit aussi variants/solutions-end.pdf avec check-solutions.sh : les
 # questions d'un corrige reporte (solutions=end) repartent de 1 --
-# ocots-latex-template#123. Defaut silencieux lui aussi.
+# ocots/latex-template#123. Defaut silencieux lui aussi.
 #
 # `check` relit aussi variants/solutions-headings.pdf avec
 # check-solution-headings.sh : avec \ocotscollectsolutions[headings=chapter],
@@ -67,7 +67,7 @@
 # `check` relit aussi variants/float-in-box.{pdf,log} avec check-float-in-box.sh :
 # une figure ou une table ecrite dans une boite est posee apres la boite la plus
 # externe, avec le bon numero, dans l'ordre, sans renvoi « ?? » ni changement de
-# l'espacement entre boites -- ocots-latex-template#137.
+# l'espacement entre boites -- ocots/latex-template#137.
 #
 # `check` relit aussi variants/poly-front.{pdf,log} avec check-poly-front.sh : la
 # version (\version) est sur la page de titre, sous la date, et seuls les numeros
@@ -130,7 +130,7 @@ LATEXMK := latexmk -pdf -f -interaction=nonstopmode -file-line-error \
 
 # Défauts tolérés, un motif grep -E par ligne. Vide = aucune tolérance.
 # (Le \nplus de newtxmath/stmaryrd sous le thème charter, toléré jusqu'à la
-# v1.17.1, est corrigé : ocots-latex-template#120.)
+# v1.17.1, est corrigé : ocots/latex-template#120.)
 KNOWN :=
 
 # Ce qui compte comme une erreur dans un .log. Avec -file-line-error, une erreur
