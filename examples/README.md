@@ -78,6 +78,7 @@ par défaut (`ocots`) — ce ne sont pas des comparaisons de thème, voir plus b
 | `poly-front-old.tex` | test négatif : version posée après `\maketitle` et entrées de table des matières entièrement en lien, que `check-poly-front.sh` doit refuser |
 | `td-notice.tex` | TD de deux pages avec `\notice` : dans le pied de la première page seulement (lu par `check-td-notice.sh`) |
 | `td-notice-every.tex` | test négatif : la notice posée dans le pied de chaque page, que `check-td-notice.sh` doit refuser |
+| `invisible-text.tex` | test négatif : un mot blanc sur la page blanche, que `check-visible-text.sh` doit signaler |
 
 `fr-none`, `fr-inline`, `en-end`, `binding` partagent `body.tex`, un corps
 minimal ; `draft` le complète d'une section de notes de travail. `compat.tex`
@@ -144,6 +145,8 @@ avec `variants/qed-lone.tex` comme témoin négatif) et `check-spacing.sh` (l'é
 `\pdfsavepos` dans `variants/spacing.tex`, ne change pas quand un
 `\footnotetext` les sépare). `check-td-numbering.sh` vérifie de même la
 numérotation d'un TD sans section (`variants/td-numbering.tex`).
+`check-visible-text.sh` vérifie que chaque mot des énoncés en forme `plain` se
+voit sur la page rendue (témoin négatif : `variants/invisible-text.tex`).
 
 Le template est trouvé par `TEXINPUTS`, positionné par le `Makefile` : les
 documents n'ont aucun chemin relatif à tenir à jour.

@@ -79,6 +79,11 @@
 # (\notice) d'un TD est dans le pied de la premiere page, et d'elle seule --
 # ocourses/demo-course.dev#127. variants/td-notice-every est le temoin negatif.
 #
+# `check` relit aussi les PDF des enonces en forme `plain' (variants/paper-cleveref{,-fr}
+# et themes/*/variants/boxform-plain) avec check-visible-text.sh : chaque mot doit
+# se voir sur la page rendue -- les titres etaient blancs, et pdftotext les trouvait.
+# variants/invisible-text est le temoin negatif. Defaut silencieux lui aussi.
+#
 # `check` refuse aussi un label multiplement defini dans variants/compat : une
 # boite de l'ancienne syntaxe a clef vide (`\begin{mydefinition}{Titre}{}',
 # `myexercisecb<>') ne pose pas d'etiquette -- elle posait le prefixe seul,
@@ -117,7 +122,7 @@ VARIANTS := fr-none fr-inline en-end compat header-article slides-hook slides-ap
             paper-preprint paper-draft paper-fr paper-index \
             paper-cleveref paper-cleveref-fr spacing qed-lone slides-qed-overlay slides-enumerate td-numbering \
             answerspace-none answerspace-inline solutions-end solutions-headings \
-            float-in-box poly-front poly-front-old td-notice td-notice-every
+            float-in-box poly-front poly-front-old td-notice td-notice-every invisible-text
 
 # Le template est trouvé par TEXINPUTS : les documents n'ont plus de chemin
 # relatif à tenir à jour, contrairement au \relativePath de la v0 (défaut D12).
@@ -325,6 +330,24 @@ check:
 	  fi; \
 	else \
 	  echo "  variants/td-notice-every : PDF non produit"; status=1; \
+	fi; \
+	for f in variants/paper-cleveref variants/paper-cleveref-fr \
+	    $(foreach t,$(THEMES),themes/$t/variants/boxform-plain); do \
+	  if [ -f $$f.pdf ]; then \
+	    bad=$$(./check-visible-text.sh $$f.pdf 2>&1) || { \
+	      echo "  $$f : TEXTE INVISIBLE"; echo "$$bad" | sed 's/^/      /'; status=1; }; \
+	  else \
+	    echo "  $$f : PDF non produit"; status=1; \
+	  fi; \
+	done; \
+	if [ -f variants/invisible-text.pdf ]; then \
+	  if ./check-visible-text.sh variants/invisible-text.pdf >/dev/null 2>&1; then \
+	    echo "  variants/invisible-text : ERREUR (texte invisible non detecte)"; status=1; \
+	  else \
+	    echo "  variants/invisible-text : rejet attendu"; \
+	  fi; \
+	else \
+	  echo "  variants/invisible-text : PDF non produit"; status=1; \
 	fi; \
 	if [ -f themes/ocots/poly.pdf ]; then \
 	  dups=$$(./check-numbering.sh themes/ocots/poly.pdf 2>&1) || { \
