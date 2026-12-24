@@ -75,6 +75,11 @@
     {\RequirePackage[pagebackref,hyperindex=true,linktoc=all,%
        colorlinks=true,pdfstartview={XYZ null null 1}]{hyperref}}}
 
+% cleveref est charge par le document, apres ce fichier. Sans `nameinlink',
+% seul le numero d'un renvoi est cliquable : le nom reste en noir a cote
+% (« Figure 1.1 » en deux couleurs).
+\PassOptionsToPackage{nameinlink}{cleveref}
+
 % ---------------------------------------------------------------------------
 % Boites
 \RequirePackage[many,skins,breakable]{tcolorbox}
