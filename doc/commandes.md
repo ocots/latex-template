@@ -692,13 +692,16 @@ dans une légende (l'argument est mobile).
 \usepackage{cleveref}          % nu : la langue est déjà passée par lang=
 ```
 
-Trois choses en découlent.
+Quatre choses en découlent.
 
 **La langue suit `lang=`.** Le fichier de langue fait un
 `\PassOptionsToPackage{french}{cleveref}`, si bien que `\cref{lem:a,lem:b}`
 compose « Lemmes 1.2 et 1.3 » et non « … and … ». Inutile de répéter la langue
 dans les options de `cleveref` ; c'est même le seul ordre qui marche, puisque
 l'option doit être posée avant le chargement.
+
+**Le nom est dans le lien.** Le template passe aussi `nameinlink` à `cleveref` :
+dans « Théorème 1.2 », le nom et le numéro forment un seul lien.
 
 **Les intitulés viennent de la table des chaînes**, pas de ceux que `cleveref`
 déduit tout seul — sa déduction a lieu au chargement du paquet, avant que la
