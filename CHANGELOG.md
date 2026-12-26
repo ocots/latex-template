@@ -10,6 +10,15 @@ dans la PR de version, dont la fusion pose le tag. Politique de version : [READM
 
 ## Non publié
 
+### Ajouté
+
+- **Couleurs du thème `ocots`** : un contrôle vérifie en CI que les six couleurs des encadrés sont celles de `design-tokens` (`.github/scripts/verifier-couleurs`). Le gabarit n'en dépend pas : il reste utilisable seul.
+- **Documentation** de `vcenterpage`, `\veps` et `\vphi`.
+
+### Obsolète
+
+- **`todolist`** (environnement vide) et les anciens noms de `ocots-compat.sty` : ils restent définis, et disparaîtront dans une prochaine version majeure, quand les anciens cours ne monteront plus de version.
+
 ---
 
 ## v1.25.1 — 2026-12-24

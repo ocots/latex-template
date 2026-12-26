@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Compare les encadrés du thème `ocots` aux couleurs de design-tokens.
+
+    .github/scripts/verifier-couleurs <chemin de tokens.toml>
+
+Le thème recopie ces couleurs pour que le gabarit reste utilisable seul. Ce
+script refuse une copie qui s'écarte de sa source : pour chaque encadré, il
+compare la couleur clé du thème à la couleur claire du même encadré.
+"""
+
+import pathlib
+import re
+import sys
+import tomllib
+
+THEME = "tex/theme/ocots-theme-ocots.sty"
+ENCADRES = ("definition", "theorem", "proposition", "conjecture", "exercise", "solution")
+COULEUR = re.compile(r"^\s*\\definecolor\{([^}]+)\}\s*\{HTML\}\{([0-9A-Fa-f]{6})\}", re.M)
+CLEF = re.compile(r"^\s*\\ocotssetcolor\{key-([^}]+)\}\{([^}]+)\}", re.M)
+
+
+def couleurs_du_theme(texte):
+    """La couleur de chaque encadré du thème, `None` si elle n'est pas définie en HTML."""
+    definies = {nom: f"#{code.lower()}" for nom, code in COULEUR.findall(texte)}
+    return {famille: definies.get(nom) for famille, nom in CLEF.findall(texte)}
+
+
+def couleurs_des_jetons(jetons):
+    """La couleur claire de chaque encadré : composant, puis rôle, puis palette."""
+    couleurs = {}
+    for famille in ENCADRES:
+        role = jetons.get("components", {}).get(f"box-{famille}")
+        nom = jetons.get("roles", {}).get(role)
+        code = jetons.get("palette", {}).get("light", {}).get(nom)
+        couleurs[famille] = code.lower() if isinstance(code, str) else None
+    return couleurs
+
+
+def comparer(theme, jetons):
+    """Les erreurs : une couleur introuvable d'un côté, ou deux couleurs différentes."""
+    erreurs = []
+    du_theme, des_jetons = couleurs_du_theme(theme), couleurs_des_jetons(jetons)
+    for famille in ENCADRES:
+        ici, source = du_theme.get(famille), des_jetons[famille]
+        if ici is None:
+            erreurs.append(f"key-{famille} : couleur introuvable dans {THEME}")
+        if source is None:
+            erreurs.append(f"box-{famille} : couleur introuvable dans design-tokens")
+        if ici and source and ici != source:
+            erreurs.append(f"key-{famille} : {ici} dans le thème, {source} dans design-tokens")
+    return erreurs
+
+
+def main(argv):
+    if len(argv) != 1:
+        print("usage : verifier-couleurs <chemin de tokens.toml>", file=sys.stderr)
+        return 2
+    racine = pathlib.Path(__file__).resolve().parents[2]
+    try:
+        theme = (racine / THEME).read_text(encoding="utf-8")
+        jetons = tomllib.loads(pathlib.Path(argv[0]).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        print(f"lecture impossible : {e}", file=sys.stderr)
+        return 1
+    erreurs = comparer(theme, jetons)
+    for e in erreurs:
+        print(e, file=sys.stderr)
+    if not erreurs:
+        print(f"thème ocots : {len(ENCADRES)} couleurs d'encadrés, identiques à design-tokens")
+    return 1 if erreurs else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
