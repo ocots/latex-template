@@ -3,7 +3,8 @@ name: Vocabulaire
 # vocabulaire.json est lu par les outils (ocots-lint) à la place de noms
 # d'environnements codés en dur : il doit dire vrai. institutions.json est la
 # source canonique des logos d'établissements pour les outils hors LaTeX. Les
-# deux contrats sont confrontés aux sources à chaque PR et sur main ; les tests
+# deux contrats sont confrontés aux sources à chaque PR et sur main. Les couleurs
+# des encadrés du thème ocots sont comparées à celles de design-tokens. Les tests
 # vérifient que les scripts refusent ce qu'ils doivent refuser.
 
 on:
@@ -21,6 +22,13 @@ jobs:
       - uses: actions/checkout@v7
       - run: .github/scripts/verifier-vocabulaire
       - run: .github/scripts/verifier-institutions
+      # les jetons à une version épinglée : une nouvelle palette ne bloque pas une PR sans rapport
+      - uses: actions/checkout@v7
+        with:
+          repository: ocots/design-tokens
+          ref: v0.25.1
+          path: design-tokens
+      - run: .github/scripts/verifier-couleurs design-tokens/tokens.toml
       - run: python3 -m unittest discover -s .github/scripts/tests -v
 
   # les règles communes qu'un programme peut vérifier : langue, sous-modules épinglés, commits

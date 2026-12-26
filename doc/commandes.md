@@ -666,6 +666,20 @@ des sections en gras. Le titre et l'auteur sont en grand, et la date s'affiche
 sous l'auteur : `\today` par défaut, `\date{...}` la remplace, `\date{}` la
 supprime. Un `\textsc` dans un titre en gras reste en petites capitales.
 
+### Page centrée en hauteur
+
+`vcenterpage` ouvre une page sans en-tête ni pied et centre son contenu en
+hauteur, pour une dédicace ou une citation :
+
+```latex
+\begin{vcenterpage}
+  \centering\itshape À mes étudiants.
+\end{vcenterpage}
+\newpage
+```
+
+L'environnement ne termine pas la page : c'est le rôle du `\newpage` final.
+
 ### Index des notions
 
 ```latex
@@ -846,3 +860,7 @@ Les noms de la v0 (`mytheorem`, `myexercisecb<étiquette>`, `\solutioncb`,
 produisent un avertissement de compilation, une seule fois par run, lorsqu'ils
 sont utilisés. **Rien de neuf ne doit les utiliser** ; chaque ligne supprimée
 de ce fichier est une migration terminée.
+
+Ces noms sont **obsolètes**, comme `todolist`, un environnement vide qui ne compose
+rien de particulier. Ils seront retirés dans une prochaine version majeure, quand
+les anciens cours ne monteront plus de version.

@@ -109,6 +109,13 @@ standard. Le rendu des opérateurs localisés suit `lang=`.
 | `\im`, `\Ker`, `\diag`, `\id`, `\Hom`, `\GL`, `\Isom` | — | opérateurs usuels |
 | `\inv`, `\sym`, `\card`, `\minimize` | — | opérateurs usuels |
 
+### Lettres grecques
+
+| Macro | Notation |
+|---|---|
+| `\veps` | `\varepsilon` |
+| `\vphi` | `\varphi` |
+
 ## Module `analysis`
 
 | Macro | Usage |
