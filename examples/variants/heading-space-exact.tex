@@ -1,0 +1,7 @@
+% Temoin negatif de check-heading-space.sh : \Needspace, qui compte la place
+% exacte, laisse le titre seul au bas de la page quand elle suffit au titre mais
+% pas a la premiere partie de la boite.
+\documentclass[11pt,twoside]{ocots-book}
+\usepackage[lang=fr, theme=ocots, solutions=none, math=analysis]{ocots}
+\renewcommand{\ocotsheadingspace}[1]{\par\Needspace{#1}}
+\input{heading-space-corps}

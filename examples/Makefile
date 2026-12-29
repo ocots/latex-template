@@ -122,7 +122,8 @@ VARIANTS := fr-none fr-inline en-end compat header-article slides-hook slides-ap
             paper-preprint paper-draft paper-fr paper-index \
             paper-cleveref paper-cleveref-fr spacing qed-lone slides-qed-overlay slides-enumerate td-numbering \
             answerspace-none answerspace-inline solutions-end solutions-headings \
-            float-in-box poly-front poly-front-old td-notice td-notice-every invisible-text
+            float-in-box poly-front poly-front-old td-notice td-notice-every invisible-text \
+            heading-space heading-space-needspace heading-space-exact
 
 # Le template est trouvé par TEXINPUTS : les documents n'ont plus de chemin
 # relatif à tenir à jour, contrairement au \relativePath de la v0 (défaut D12).
@@ -316,6 +317,24 @@ check:
 	else \
 	  echo "  variants/poly-front-old : PDF non produit"; status=1; \
 	fi; \
+	if [ -f variants/heading-space.pdf ]; then \
+	  bad=$$(./check-heading-space.sh variants/heading-space.pdf 2>&1) || { \
+	    echo "  variants/heading-space : PLACE DEVANT UN TITRE ERRONEE"; echo "$$bad" | sed 's/^/      /'; status=1; }; \
+	else \
+	  echo "  variants/heading-space : PDF non produit"; status=1; \
+	fi; \
+	for w in "needspace:cas 1" "exact:cas 2"; do \
+	  f=variants/heading-space-$${w%%:*}; \
+	  if [ -f $$f.pdf ]; then \
+	    if ./check-heading-space.sh $$f.pdf 2>&1 | grep -q "^$${w#*:} "; then \
+	      echo "  $$f : rejet attendu"; \
+	    else \
+	      echo "  $$f : ERREUR ($${w#*:} non detecte)"; status=1; \
+	    fi; \
+	  else \
+	    echo "  $$f : PDF non produit"; status=1; \
+	  fi; \
+	done; \
 	if [ -f variants/td-notice.pdf ]; then \
 	  bad=$$(./check-td-notice.sh variants/td-notice.pdf 2>&1) || { \
 	    echo "  variants/td-notice : NOTICE DE TD ERRONEE"; echo "$$bad" | sed 's/^/      /'; status=1; }; \

@@ -1,0 +1,29 @@
+% Corps commun a heading-space.tex et a ses deux temoins negatifs ; il n'est pas compile seul.
+% Marqueurs lus par check-heading-space.sh.
+\begin{document}
+\chapter{Place devant un titre}
+
+% Cas 1 : la place ne manque pas. Il reste 250pt, assez pour le titre et son texte ; le
+% bloc qui suit ne tient pas et passe a la page suivante, le titre doit rester.
+\clearpage
+\noindent\rule{1pt}{\dimexpr\textheight-250pt\relax} AVANTUN
+
+\subsection{TITREUN}
+Un paragraphe, TEXTEUN, qui tient sur la page avec le titre.
+
+\noindent\rule{1pt}{230pt} BLOCUN
+
+% Cas 2 : il reste 106pt, assez pour le titre mais pas pour la premiere partie de la
+% boite secable qui le suit : le titre doit passer a la page suivante avec elle.
+\clearpage
+\noindent\rule{1pt}{\dimexpr\textheight-106pt\relax} AVANTDEUX
+
+\subsection{TITREDEUX}
+\begin{remark}
+  BOITEDEUX : une premiere ligne, puis assez de texte pour que la boite demande
+  plusieurs lignes et ne tienne pas au bas de la page.
+  \[ a = b \]
+  et encore du texte.
+\end{remark}
+
+\end{document}

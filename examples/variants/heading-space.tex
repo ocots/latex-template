@@ -1,0 +1,9 @@
+% Variante de non-regression : la place reservee devant un titre (ocots-book).
+% Lue par check-heading-space.sh :
+%   - un titre ne passe pas a la page suivante quand il tient, avec son texte,
+%     sur la page en cours (grand blanc inutile) ;
+%   - un titre ne reste pas seul au bas d'une page devant une boite secable.
+% Temoins negatifs : heading-space-needspace.tex et heading-space-exact.tex.
+\documentclass[11pt,twoside]{ocots-book}
+\usepackage[lang=fr, theme=ocots, solutions=none, math=analysis]{ocots}
+\input{heading-space-corps}

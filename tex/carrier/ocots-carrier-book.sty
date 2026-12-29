@@ -55,12 +55,22 @@
 % le titre, la place du titre et des premieres lignes.
 \RequirePackage{needspace}
 \RequirePackage{etoolbox}
+% \needspace ajoute un etirement et une penalite negative, ou qu'on soit sur la
+% page : loin du bas, TeX pouvait preferer couper devant le titre et laisser un
+% grand blanc. On ne l'appelle donc que pres du bas : quand il reste moins que
+% la place demandee, plus six lignes. \Needspace, exact, ne convient pas : il
+% laisse le titre seul quand la place demandee suffit au titre, mais pas a la
+% premiere partie de la boite. Mesure par examples/check-heading-space.sh.
+\newcommand{\ocotsheadingspace}[1]{\par
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1+6\baselineskip\relax
+    \needspace{#1}%
+  \fi}
 % Au debut du document : titlesec redefinit \section et \subsection quand le
 % theme applique ses \titleformat, ce qui effacerait un patch pose ici.
 \AtBeginDocument{%
-  \pretocmd{\section}{\par\needspace{7\baselineskip}}{}%
+  \pretocmd{\section}{\ocotsheadingspace{7\baselineskip}}{}%
     {\PackageWarning{ocots}{\string\section\space non modifie}}%
-  \pretocmd{\subsection}{\par\needspace{6\baselineskip}}{}%
+  \pretocmd{\subsection}{\ocotsheadingspace{6\baselineskip}}{}%
     {\PackageWarning{ocots}{\string\subsection\space non modifie}}}
 
 \RequirePackage{xhfill}          % \xrfill : les filets du titre de chapitre
