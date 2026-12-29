@@ -10,6 +10,10 @@ dans la PR de version, dont la fusion pose le tag. Politique de version : [READM
 
 ## Non publié
 
+### Corrigé
+
+- **Grand blanc devant un titre** (`ocots-book`) : la place réservée devant une section ou une sous-section (`\needspace`, v1.17.1) pouvait faire couper la page devant le titre alors qu'il tenait avec sa suite. Elle n'est plus demandée que près du bas de la page. Un titre ne reste toujours pas seul devant une boîte. Le harnais `examples/` contrôle les deux cas (`check-heading-space.sh`).
+
 ### Ajouté
 
 - **Couleurs du thème `ocots`** : un contrôle vérifie en CI que les six couleurs des encadrés sont celles de `design-tokens` (`.github/scripts/verifier-couleurs`). Le gabarit n'en dépend pas : il reste utilisable seul.

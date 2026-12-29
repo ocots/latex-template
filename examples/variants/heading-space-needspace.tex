@@ -1,0 +1,7 @@
+% Temoin negatif de check-heading-space.sh : \needspace, appele partout sur la
+% page et pas seulement pres du bas, coupe devant un titre qui tenait (blanc
+% inutile).
+\documentclass[11pt,twoside]{ocots-book}
+\usepackage[lang=fr, theme=ocots, solutions=none, math=analysis]{ocots}
+\renewcommand{\ocotsheadingspace}[1]{\par\needspace{#1}}
+\input{heading-space-corps}
