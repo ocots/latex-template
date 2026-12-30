@@ -1,0 +1,27 @@
+% Corps commun a exercise-title.tex et a son temoin negatif ; il n'est pas compile seul.
+% Pour chaque place restante en bas de page, deux exercices dont l'enonce commence par une
+% ligne vide, puis un texte de deux lignes (FIN) ou une formule (BIS).
+% Marqueurs lus par check-exercise-title.sh : TITRE<x> et ENONCE<x>.
+\begin{document}
+\chapter{Titre d'un exercice}
+\newcommand{\essai}[1]{%
+  \clearpage
+  \noindent\rule{1pt}{\dimexpr\textheight-#1pt\relax}%
+  \begin{exercise}[note={TITRE#1FIN}]
+
+    ENONCE#1FIN est le debut d'un texte de deux lignes, assez long pour passer a la ligne une
+    fois et s'arreter la.
+
+    Une autre phrase.
+  \end{exercise}
+  \clearpage
+  \noindent\rule{1pt}{\dimexpr\textheight-#1pt\relax}%
+  \begin{exercise}[note={TITRE#1BIS}]
+
+    \[ \text{ENONCE#1BIS} = \int_0^1 \frac{a}{b} \]
+
+    Une autre phrase.
+  \end{exercise}}
+\essai{20}\essai{26}\essai{32}\essai{38}\essai{44}\essai{50}\essai{56}\essai{62}
+\essai{68}\essai{74}\essai{80}\essai{86}\essai{92}\essai{98}\essai{104}\essai{110}
+\end{document}

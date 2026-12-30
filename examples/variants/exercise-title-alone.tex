@@ -1,0 +1,8 @@
+% Temoin negatif de check-exercise-title.sh : l'ancien reglage, un titre attache par une
+% simple espace et deux lignes de place, laisse le titre seul en bas de page.
+\documentclass[11pt,twoside]{ocots-book}
+\usepackage[lang=fr, theme=ocots, solutions=inline, math=analysis]{ocots}
+\makeatletter
+\tcbset{ocots@title@kept/.style={attach title to upper=~}}
+\makeatother
+\input{exercise-title-corps}

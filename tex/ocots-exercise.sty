@@ -255,12 +255,33 @@
 % Un fragment de liste de clefs doit etre un *style* pgfkeys, pas une macro :
 % pgfkeys decoupe la liste sur les virgules avant de developper, si bien qu'une
 % macro contenant des virgules est prise pour une clef unique.
+% Le titre est attache au corps, dans une boite secable : quand l'enonce commence
+% par une ligne vide, il est un paragraphe a lui seul, et la page pouvait etre
+% coupee juste apres lui. La marque posee apres le titre est encore la derniere
+% chose du paragraphe dans ce cas, et dans ce cas seulement : on interdit alors
+% la coupure. Il faut aussi la place du titre et du debut de l'enonce, sinon la
+% boite commence a la page suivante (deux lignes par defaut dans tcolorbox).
+\newcommand*{\ocots@titleend}{~\kern-1sp\relax
+  \AddToHookNext{para/end}{\ocots@titlealone}}
+% (\lastnodetype 11 : l'espace que laisse la fin de ligne. Elle n'est remise que
+% si elle y etait : apres une formule, elle ferait une ligne vide.)
+\newcommand*{\ocots@titlealone}{%
+  \ifnum\lastnodetype=11
+    \@tempskipa=\lastskip \unskip
+    \ifdim\lastkern=-1sp\relax \ocots@titlenobreak \else \hskip\@tempskipa \fi
+  \else
+    \ifdim\lastkern=-1sp\relax \ocots@titlenobreak \fi
+  \fi}
+\newcommand*{\ocots@titlenobreak}{%
+  \unkern\unskip \AddToHookNext{para/after}{\nobreak}}
+\tcbset{ocots@title@kept/.style={%
+  attach title to upper=\ocots@titleend, lines before break=3}}
 \ifocots@exam
   \def\ocots@ex@mark{$\rhd$\hspace{1ex}}
   \tcbset{ocots@ex@base/.style={%
     enhanced jigsaw, blanker, breakable, lower separated=false,
     left=0pt, right=0pt, top=2mm, bottom=2mm,
-    attach title to upper=~,
+    ocots@title@kept,
     fonttitle=\bfseries\upshape,
     coltitle=black}}
 \else
@@ -272,7 +293,7 @@
   % marge d'un titre separe, quelle que soit la forme.
   \tcbset{ocots@ex@base/.style={%
     \ocotsboxstyle{exercise}, breakable, lower separated=false,
-    attach title to upper=~, top=\kvtcb@toptitle}}
+    ocots@title@kept, top=\kvtcb@toptitle}}
 \fi
 % L'habillage (ocots@ex@base) est separe de l'increment du compteur : la
 % variante etoilee exercise* reprend le premier sans le second.
@@ -313,7 +334,7 @@
            \if\relax\detokenize{#3}\relax\else~(#3)\fi~%
            \ocotsstring{page-abbr}~\pageref{ocots@ex@#1}\ocots@colon},
     phantomlabel={ocots@sol@#1},
-    attach title to upper=~}{%
+    ocots@title@kept}{%
     % Les questions du corrige repartent de 1 : sans cette remise a zero, le
     % compteur garde la valeur du dernier enonce compose et la numerotation
     % continue d'un corrige au suivant (ocots/latex-template#123).

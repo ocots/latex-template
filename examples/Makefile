@@ -124,7 +124,8 @@ VARIANTS := fr-none fr-inline en-end compat header-article slides-hook slides-ap
             answerspace-none answerspace-inline solutions-end solutions-headings \
             float-in-box poly-front poly-front-old td-notice td-notice-every invisible-text \
             heading-space heading-space-needspace heading-space-exact heading-space-large \
-            part-page part-page-long
+            part-page part-page-long \
+            exercise-title exercise-title-alone
 
 # Le template est trouvé par TEXINPUTS : les documents n'ont plus de chemin
 # relatif à tenir à jour, contrairement au \relativePath de la v0 (défaut D12).
@@ -336,6 +337,21 @@ check:
 	    echo "  $$f : PDF non produit"; status=1; \
 	  fi; \
 	done; \
+	if [ -f variants/exercise-title.pdf ]; then \
+	  bad=$$(./check-exercise-title.sh variants/exercise-title.pdf 2>&1) || { \
+	    echo "  variants/exercise-title : TITRE D'EXERCICE SEUL EN BAS DE PAGE"; echo "$$bad" | sed 's/^/      /'; status=1; }; \
+	else \
+	  echo "  variants/exercise-title : PDF non produit"; status=1; \
+	fi; \
+	if [ -f variants/exercise-title-alone.pdf ]; then \
+	  if ./check-exercise-title.sh variants/exercise-title-alone.pdf 2>&1 | grep -q "^titre seul"; then \
+	    echo "  variants/exercise-title-alone : rejet attendu"; \
+	  else \
+	    echo "  variants/exercise-title-alone : ERREUR (titre seul non detecte)"; status=1; \
+	  fi; \
+	else \
+	  echo "  variants/exercise-title-alone : PDF non produit"; status=1; \
+	fi; \
 	if [ -f variants/part-page.pdf ] && [ -f variants/build/part-page.log ]; then \
 	  bad=$$(./check-part-page.sh variants/part-page.pdf variants/build/part-page.log 2>&1) || { \
 	    echo "  variants/part-page : PAGE DE PARTIE ERRONEE"; echo "$$bad" | sed 's/^/      /'; status=1; }; \
