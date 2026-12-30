@@ -8,6 +8,14 @@ dans la PR de version, dont la fusion pose le tag. Politique de version : [READM
 
 ---
 
+## Non publié
+
+### Corrigé
+
+- **Titre d'un exercice seul en bas de page** : quand l'énoncé, ou le corrigé, commence par une ligne vide, son titre est un paragraphe à lui seul, et la page pouvait être coupée juste après. Le titre reste maintenant avec le début du texte, et la boîte commence à la page suivante s'il reste moins de trois lignes. Contrôlé par `check-exercise-title.sh`.
+
+---
+
 ## v1.26.0 — 2026-12-30
 
 ### Modifié

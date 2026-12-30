@@ -80,6 +80,8 @@ par défaut (`ocots`) — ce ne sont pas des comparaisons de thème, voir plus b
 | `heading-space-needspace.tex`, `heading-space-exact.tex`, `heading-space-large.tex` | tests négatifs : `\needspace` partout sur la page (blanc inutile), `\Needspace` (titre seul), une place trop grande (sous-section chassée de la page), que `check-heading-space.sh` doit refuser |
 | `part-page.tex` | page de partie (`ocots-book`) : le texte sous le titre, sur la même page (lu par `check-part-page.sh`) |
 | `part-page-long.tex` | test négatif : un texte de partie plus long que la page, que `check-part-page.sh` doit refuser |
+| `exercise-title.tex` | titre d'un exercice seul sur sa ligne, pour plusieurs places restantes en bas de page : jamais séparé de l'énoncé (lu par `check-exercise-title.sh`, corps dans `exercise-title-corps.tex`) |
+| `exercise-title-alone.tex` | test négatif : l'ancien réglage, qui laisse le titre seul en bas de page, que `check-exercise-title.sh` doit refuser |
 | `td-notice.tex` | TD de deux pages avec `\notice` : dans le pied de la première page seulement (lu par `check-td-notice.sh`) |
 | `td-notice-every.tex` | test négatif : la notice posée dans le pied de chaque page, que `check-td-notice.sh` doit refuser |
 | `invisible-text.tex` | test négatif : un mot blanc sur la page blanche, que `check-visible-text.sh` doit signaler |
