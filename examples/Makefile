@@ -123,7 +123,8 @@ VARIANTS := fr-none fr-inline en-end compat header-article slides-hook slides-ap
             paper-cleveref paper-cleveref-fr spacing qed-lone slides-qed-overlay slides-enumerate td-numbering \
             answerspace-none answerspace-inline solutions-end solutions-headings \
             float-in-box poly-front poly-front-old td-notice td-notice-every invisible-text \
-            heading-space heading-space-needspace heading-space-exact heading-space-large
+            heading-space heading-space-needspace heading-space-exact heading-space-large \
+            part-page part-page-long
 
 # Le template est trouvé par TEXINPUTS : les documents n'ont plus de chemin
 # relatif à tenir à jour, contrairement au \relativePath de la v0 (défaut D12).
@@ -335,6 +336,21 @@ check:
 	    echo "  $$f : PDF non produit"; status=1; \
 	  fi; \
 	done; \
+	if [ -f variants/part-page.pdf ] && [ -f variants/build/part-page.log ]; then \
+	  bad=$$(./check-part-page.sh variants/part-page.pdf variants/build/part-page.log 2>&1) || { \
+	    echo "  variants/part-page : PAGE DE PARTIE ERRONEE"; echo "$$bad" | sed 's/^/      /'; status=1; }; \
+	else \
+	  echo "  variants/part-page : PDF non produit"; status=1; \
+	fi; \
+	if [ -f variants/part-page-long.pdf ] && [ -f variants/build/part-page-long.log ]; then \
+	  if ./check-part-page.sh variants/part-page-long.pdf variants/build/part-page-long.log 2>&1 | grep -q "depasse sa page"; then \
+	    echo "  variants/part-page-long : rejet attendu"; \
+	  else \
+	    echo "  variants/part-page-long : ERREUR (texte trop long non detecte)"; status=1; \
+	  fi; \
+	else \
+	  echo "  variants/part-page-long : PDF non produit"; status=1; \
+	fi; \
 	if [ -f variants/td-notice.pdf ]; then \
 	  bad=$$(./check-td-notice.sh variants/td-notice.pdf 2>&1) || { \
 	    echo "  variants/td-notice : NOTICE DE TD ERRONEE"; echo "$$bad" | sed 's/^/      /'; status=1; }; \

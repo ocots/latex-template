@@ -1,0 +1,16 @@
+% Temoin negatif de check-part-page.sh : un texte de partie plus long que la page,
+% que le gabarit doit signaler par un avertissement.
+\documentclass[11pt,twoside]{ocots-book}
+\usepackage[lang=fr, theme=ocots, solutions=none, math=analysis]{ocots}
+\begin{document}
+\part{PARTIEUN}
+TEXTEUN
+
+\newcount\n \loop Une phrase qui occupe une ligne du texte de la partie, ou presque.\par
+\advance\n by 1 \ifnum\n<40 \repeat
+\chapter{CHAPITREUN}
+Du texte.
+\typeout{PARTCHECK \the\leftskip\space\the\parindent\space\the\parskip}
+\part{PARTIEDEUX}
+\chapter{CHAPITREDEUX}
+\end{document}
