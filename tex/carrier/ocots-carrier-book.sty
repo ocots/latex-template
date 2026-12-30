@@ -58,19 +58,23 @@
 % \needspace ajoute un etirement et une penalite negative, ou qu'on soit sur la
 % page : loin du bas, TeX pouvait preferer couper devant le titre et laisser un
 % grand blanc. On ne l'appelle donc que pres du bas : quand il reste moins que
-% la place demandee, plus six lignes. \Needspace, exact, ne convient pas : il
+% la place demandee, plus quatre lignes. \Needspace, exact, ne convient pas : il
 % laisse le titre seul quand la place demandee suffit au titre, mais pas a la
 % premiere partie de la boite. Mesure par examples/check-heading-space.sh.
 \newcommand{\ocotsheadingspace}[1]{\par
-  \ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1+6\baselineskip\relax
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1+4\baselineskip\relax
     \needspace{#1}%
   \fi}
+% Cinq lignes pour une section, quatre pour une sous-section : avec les quatre de plus,
+% TeX coupe volontiers devant le titre quand il reste moins de neuf ou huit lignes. Moins,
+% et un titre reste seul devant une boite (cas 2 du controle) ; plus (treize et douze
+% jusqu'a la v1.25.2), et une sous-section qui tenait laisse un blanc (cas 3).
 % Au debut du document : titlesec redefinit \section et \subsection quand le
 % theme applique ses \titleformat, ce qui effacerait un patch pose ici.
 \AtBeginDocument{%
-  \pretocmd{\section}{\ocotsheadingspace{7\baselineskip}}{}%
+  \pretocmd{\section}{\ocotsheadingspace{5\baselineskip}}{}%
     {\PackageWarning{ocots}{\string\section\space non modifie}}%
-  \pretocmd{\subsection}{\ocotsheadingspace{6\baselineskip}}{}%
+  \pretocmd{\subsection}{\ocotsheadingspace{4\baselineskip}}{}%
     {\PackageWarning{ocots}{\string\subsection\space non modifie}}}
 
 \RequirePackage{xhfill}          % \xrfill : les filets du titre de chapitre

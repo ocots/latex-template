@@ -3,5 +3,6 @@
 % inutile).
 \documentclass[11pt,twoside]{ocots-book}
 \usepackage[lang=fr, theme=ocots, solutions=none, math=analysis]{ocots}
-\renewcommand{\ocotsheadingspace}[1]{\par\needspace{#1}}
+% six lignes, comme la version fautive : a quatre, le cas 1 ne se voit plus
+\renewcommand{\ocotsheadingspace}[1]{\par\needspace{6\baselineskip}}
 \input{heading-space-corps}

@@ -77,7 +77,7 @@ par défaut (`ocots`) — ce ne sont pas des comparaisons de thème, voir plus b
 | `poly-front.tex` | page de garde d'un polycopié : `\version` sous la date, table des matières dont seuls les numéros de page sont des liens (lu par `check-poly-front.sh`) |
 | `poly-front-old.tex` | test négatif : version posée après `\maketitle` et entrées de table des matières entièrement en lien, que `check-poly-front.sh` doit refuser |
 | `heading-space.tex` | place devant un titre (`ocots-book`) : pas de grand blanc quand le titre tient sur la page, pas de titre seul devant une boîte (lu par `check-heading-space.sh`, corps dans `heading-space-corps.tex`) |
-| `heading-space-needspace.tex`, `heading-space-exact.tex` | tests négatifs : `\needspace` partout sur la page (blanc inutile), `\Needspace` (titre seul), que `check-heading-space.sh` doit refuser |
+| `heading-space-needspace.tex`, `heading-space-exact.tex`, `heading-space-large.tex` | tests négatifs : `\needspace` partout sur la page (blanc inutile), `\Needspace` (titre seul), une place trop grande (sous-section chassée de la page), que `check-heading-space.sh` doit refuser |
 | `td-notice.tex` | TD de deux pages avec `\notice` : dans le pied de la première page seulement (lu par `check-td-notice.sh`) |
 | `td-notice-every.tex` | test négatif : la notice posée dans le pied de chaque page, que `check-td-notice.sh` doit refuser |
 | `invisible-text.tex` | test négatif : un mot blanc sur la page blanche, que `check-visible-text.sh` doit signaler |

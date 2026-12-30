@@ -26,4 +26,14 @@ Un paragraphe, TEXTEUN, qui tient sur la page avec le titre.
   et encore du texte.
 \end{remark}
 
+% Cas 3 : il reste 125pt, neuf lignes : assez pour le titre et le debut de son texte. Le titre
+% reste, le bloc suivant passe a la page suivante.
+\clearpage
+\noindent\rule{1pt}{\dimexpr\textheight-125pt\relax} AVANTTROIS
+
+\subsection{TITRETROIS}
+Un paragraphe, TEXTETROIS.
+
+\noindent\rule{1pt}{230pt} BLOCTROIS
+
 \end{document}

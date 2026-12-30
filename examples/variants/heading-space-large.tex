@@ -1,0 +1,8 @@
+% Temoin negatif de check-heading-space.sh : une zone trop grande devant une
+% sous-section (douze lignes, jusqu'a la v1.25.2) l'envoie a la page suivante alors
+% qu'elle tient avec son texte.
+\documentclass[11pt,twoside]{ocots-book}
+\usepackage[lang=fr, theme=ocots, solutions=none, math=analysis]{ocots}
+\renewcommand{\ocotsheadingspace}[1]{\par
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax<12\baselineskip\needspace{6\baselineskip}\fi}
+\input{heading-space-corps}
