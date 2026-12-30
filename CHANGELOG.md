@@ -8,6 +8,14 @@ dans la PR de version, dont la fusion pose le tag. Politique de version : [READM
 
 ---
 
+## Non publié
+
+### Modifié
+
+- **Place devant un titre** (`ocots-book`) : la page n'est coupée devant une sous-section que s'il reste moins de huit lignes, au lieu de douze, et devant une section moins de neuf, au lieu de treize. Un titre qui tient avec le début de son texte reste donc en bas de page, au lieu de laisser un blanc. Il ne reste toujours pas seul devant une boîte. Contrôlé par `check-heading-space.sh` (cas 3).
+
+---
+
 ## v1.25.2 — 2026-12-29
 
 ### Corrigé
