@@ -8,7 +8,7 @@ dans la PR de version, dont la fusion pose le tag. Politique de version : [READM
 
 ---
 
-## Non publié
+## v1.26.0 — 2026-12-30
 
 ### Modifié
 
