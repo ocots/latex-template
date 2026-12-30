@@ -1,0 +1,20 @@
+% Variante de non-regression : la page de partie (ocots-book), lue par
+% check-part-page.sh. Le texte d'une partie est sous son titre, sur la meme page, et
+% le chapitre retrouve la mise en page ordinaire. Temoin negatif : part-page-long.tex.
+\documentclass[11pt,twoside]{ocots-book}
+\usepackage[lang=fr, theme=ocots, solutions=none, math=analysis]{ocots}
+\begin{document}
+\chapter{Avant}
+Du texte.
+\part{PARTIEUN}
+TEXTEUN, le texte de la partie.
+
+Un second paragraphe.
+\chapter{CHAPITREUN}
+Du texte.
+% la mise en page du texte de la partie ne deborde pas sur le chapitre
+\typeout{PARTCHECK \the\leftskip\space\the\parindent\space\the\parskip}
+\part{PARTIEDEUX}
+\chapter{CHAPITREDEUX}
+Du texte, apres une partie sans texte.
+\end{document}

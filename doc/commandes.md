@@ -108,6 +108,20 @@ que de détourner `quote` ou `quotation` :
 L'environnement n'ajoute ni guillemets ni titre : son retrait et ses espacements
 sont fournis par le thème via le style `chapterintro`.
 
+### Page de partie — le texte sous le titre
+
+Dans un polycopié (`ocots-book`), le texte écrit entre `\part` et le premier chapitre se
+compose sous le titre de la partie, sur la même page :
+
+```latex
+\part{Gradient et méthode adjointe}
+Cette partie calcule le gradient d'un coût qui dépend du contrôle à travers un état.
+\chapter{Méthode adjointe en dimension finie}
+```
+
+Il doit tenir sur cette page : sinon, un avertissement `depasse sa page` est écrit dans le
+journal. Une partie sans texte garde son titre seul.
+
 ### Blocs étiquetés — filet latéral ou simple retrait
 
 | environnement | étiquette | étoilé |

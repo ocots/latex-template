@@ -73,6 +73,41 @@
   \pretocmd{\subsection}{\ocotsheadingspace{6\baselineskip}}{}%
     {\PackageWarning{ocots}{\string\subsection\space non modifie}}}
 
+% ---------------------------------------------------------------------------
+% Page de partie
+%
+% La classe book met le titre seul sur sa page, le verso blanc, puis le texte de la
+% partie sur une troisieme page : quatre pages avant le chapitre. Ici le titre est vers
+% le haut, et le texte qui suit \part vient dessous, entre un filet et le premier
+% chapitre, dans une colonne plus etroite. Le texte doit tenir sur la page : un
+% avertissement le dit sinon. Controle par examples/check-part-page.sh.
+\newif\ifocots@inpart
+\newcounter{ocots@partpage}
+\newcommand{\ocots@partbody}{%
+  \edef\ocots@partrestore{\leftskip=\the\leftskip\relax \rightskip=\the\rightskip\relax
+    \parindent=\the\parindent\relax \parskip=\the\parskip\relax}%
+  \ocots@inparttrue
+  \setcounter{ocots@partpage}{\value{page}}%
+  \large \leftskip=0.1\textwidth \rightskip=\leftskip \parindent=\z@ \parskip=0.8em\relax}
+% Appele au debut de tout chapitre, etoile ou non, et de toute partie.
+\newcommand{\ocots@partend}{%
+  \ifocots@inpart
+    \par
+    \ifnum\value{page}>\value{ocots@partpage}%
+      \PackageWarning{ocots}{Le texte de la partie \thepart\space depasse sa page}%
+    \else\ifdim\pagetotal>\pagegoal
+      \PackageWarning{ocots}{Le texte de la partie \thepart\space depasse sa page}%
+    \fi\fi
+    \normalsize \ocots@partrestore \ocots@inpartfalse
+  \fi}
+\renewcommand{\part}{\ocots@partend \cleardoublepage \thispagestyle{plain}%
+  \null\vspace*{0.14\textheight}\secdef\@part\@spart}
+\renewcommand{\@endpart}{\par\vspace{2.2em}%
+  {\centering\rule{0.3\textwidth}{1pt}\par}\vspace{2.2em}\ocots@partbody}
+% titlesec redefinit \chapter avec le theme, d'ou \AtBeginDocument (comme plus haut).
+\AtBeginDocument{\pretocmd{\chapter}{\ocots@partend}{}%
+  {\PackageWarning{ocots}{\string\chapter\space non modifie}}}
+
 \RequirePackage{xhfill}          % \xrfill : les filets du titre de chapitre
 
 % \leavevmode est indispensable : \xrfill pose des \leaders, qui exigent d'etre

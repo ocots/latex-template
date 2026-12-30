@@ -8,6 +8,14 @@ dans la PR de version, dont la fusion pose le tag. Politique de version : [READM
 
 ---
 
+## Non publié
+
+### Modifié
+
+- **Page de partie** (`ocots-book`) : le texte d'une partie est sous son titre, sur la même page, dans une colonne plus étroite. Il était seul sur une autre page, après un verso blanc. Une partie prend deux pages avant son premier chapitre, au lieu de quatre. Un texte trop long pour la page est signalé par un avertissement. Contrôlé par `check-part-page.sh`.
+
+---
+
 ## v1.25.2 — 2026-12-29
 
 ### Corrigé
