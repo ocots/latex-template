@@ -13,6 +13,7 @@ dans la PR de version, dont la fusion pose le tag. Politique de version : [READM
 ### Modifié
 
 - **Page de partie** (`ocots-book`) : le texte d'une partie est sous son titre, sur la même page, dans une colonne plus étroite. Il était seul sur une autre page, après un verso blanc. Une partie prend deux pages avant son premier chapitre, au lieu de quatre. Un texte trop long pour la page est signalé par un avertissement. Contrôlé par `check-part-page.sh`.
+- **Place devant un titre** (`ocots-book`) : la page n'est coupée devant une sous-section que s'il reste moins de huit lignes, au lieu de douze, et devant une section moins de neuf, au lieu de treize. Un titre qui tient avec le début de son texte reste donc en bas de page, au lieu de laisser un blanc. Il ne reste toujours pas seul devant une boîte. Contrôlé par `check-heading-space.sh` (cas 3).
 
 ---
 
