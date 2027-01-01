@@ -8,6 +8,14 @@ dans la PR de version, dont la fusion pose le tag. Politique de version : [READM
 
 ---
 
+## v1.26.2 — 2027-01-01
+
+### Modifié
+
+- Le contrôle des règles communes en CI utilise `ocots/agent-rules/actions/check@v0.11.1`. Aucune interface ne change.
+
+---
+
 ## v1.26.1 — 2026-12-30
 
 ### Corrigé
